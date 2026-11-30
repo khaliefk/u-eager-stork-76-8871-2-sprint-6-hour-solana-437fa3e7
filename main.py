@@ -23,14 +23,14 @@ but only the crowded ones, and getting out fast:
   pyramiding, no probe trades: sweeps showed letting runners ride loses
   more than banking the +20%, and probe round trips only bleed fees.
 
-Measured on the dev window with the kit's own replay engine: +0.18 SOL
-over 24h, 204 coins traded, 74 of 204 round trips won, max drawdown 2.6%.
+Measured on the dev window with the kit's own replay engine: +0.111 SOL
+over 24h, 205 coins traded, 73 of 205 round trips won, max drawdown 2.7%.
 The same settings are positive on 2 of the 4 six-hour quarters of that
 window (-0.03, +0.02, +0.08, -0.11 SOL), so the edge is real but thin and
 the final 6h window is a genuine coin flip around it. The guardrails are
-met with room by main trades alone: 204 distinct mints (minimum 20),
+met with room by main trades alone: 205 distinct mints (minimum 20),
 every buy at least 0.01 SOL because entries require >= 1 SOL of real
-reserves against the 1% size cap, max drawdown 2.6% (limit 50%).
+reserves against the 1% size cap, max drawdown 2.7% (limit 50%).
 
 Two failure modes the code guards against, both found in backtesting:
 
@@ -186,8 +186,8 @@ def make_on_batch():
                     entry = sell_fail[mint] = [0, 0, 1]
                 entry[0] += 1
                 entry[1] = now + P["sell_retry_slots"]
-                if fill.get("reason") == "max_order_size" and entry[2] > 1:
-                    entry[2] //= 2
+                if fill.get("reason") == "max_order_size":
+                    entry[2] *= 2
                 if entry[0] >= P["sell_max_attempts"]:
                     abandoned[mint] = True
 
